@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'self' https://orynth-notify.orynth-8983b1.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Orynth Tasks</title>
+<meta name="apple-mobile-web-app-title" content="Orynth">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="mark" viewBox="0 0 452 452">
+    <path d="M207 .8A226 226 0 0 0 .8 207H73.2A154 154 0 0 1 207 73.2ZM245 .8A226 226 0 0 1 451.2 207H378.8A154 154 0 0 0 245 73.2ZM451.2 245A226 226 0 0 1 245 451.2V378.8A154 154 0 0 0 378.8 245ZM207 451.2A226 226 0 0 1 .8 245H73.2A154 154 0 0 0 207 378.8Z"/>
+    <path class="core" d="M178.5 178.5h95v95h-95z"/>
+  </symbol>
+  <symbol id="bell-shape" viewBox="0 0 24 24">
+    <path class="body" d="M12 3.2c-3.6 0-6 2.6-6 6.2v4.4l-2 3.4h16l-2-3.4V9.4c0-3.6-2.4-6.2-6-6.2z"/>
+    <path class="clapper" d="M9.5 19.2h5v2h-5z"/>
+  </symbol>
+</svg>
+
+<main id="lock" class="lock" hidden>
+  <svg class="lock-mark found" aria-hidden="true"><use href="#mark"/></svg>
+  <h1>Orynth tasks</h1>
+  <section id="install" class="install" hidden>
+    <h2>Put it on your home screen first</h2>
+    <p id="install-how"></p>
+    <button id="install-btn" class="btn" type="button" hidden>Install app</button>
+  </section>
+  <form id="unlock" class="unlock" autocomplete="off">
+    <label for="code">Team code</label>
+    <input id="code" name="code" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" required aria-describedby="code-msg">
+    <button class="btn" type="submit">Open tasks</button>
+    <p id="code-msg" class="msg" role="status">You enter it once on each phone.</p>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <svg class="bar-mark found" aria-hidden="true"><use href="#mark"/></svg>
+    <h1 id="view-title">Due</h1>
+    <button id="sync" class="sync" type="button" aria-label="Check for new tasks"><span id="sync-text" role="status"></span></button>
+    <button id="bell" class="bell" type="button" aria-label="Notifications" hidden><svg aria-hidden="true"><use href="#bell-shape"/></svg></button>
+  </header>
+  <div id="tags" class="tags" role="group" aria-label="Filter by tag" hidden></div>
+  <section id="offer" class="offer" aria-labelledby="offer-title" hidden>
+    <h2 id="offer-title">Turn on notifications</h2>
+    <p>Meetings, tasks due and new updates.</p>
+    <div><button id="offer-yes" class="btn" type="button">Turn on</button><button id="offer-no" class="link" type="button">Not now</button></div>
+  </section>
+  <p id="stale" class="stale" hidden></p>
+  <main id="view" tabindex="-1"></main>
+  <button id="add" class="add" type="button" aria-label="Add an event, task or update" hidden></button>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-view="due">Due</button>
+    <button type="button" data-view="calendar">Calendar</button>
+    <button type="button" data-view="updates">Updates</button>
+  </nav>
+</div>
+
+<div id="opening" class="opening" aria-hidden="true" hidden>
+  <img id="opening-art" alt="" hidden>
+  <svg class="opening-mark"><use href="#mark"/></svg>
+  <p>Faster eyes, faster rescue</p>
+  <canvas id="opening-swarm"></canvas>
+</div>
+
+<dialog id="viewer" class="viewer" aria-label="Photo"></dialog>
+<dialog id="alerts" class="sheet" aria-labelledby="alerts-title"></dialog>
+<dialog id="adder" class="sheet" aria-labelledby="adder-title"></dialog>
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+
+<script src="rrule.min.js" defer></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
